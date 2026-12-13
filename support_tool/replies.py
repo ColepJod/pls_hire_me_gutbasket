@@ -77,6 +77,13 @@ def pick_order(intent: str, orders: list[Order]) -> Order | None:
     return newest_first[0] if newest_first else None
 
 
+def other_open_orders(orders: list[Order], about: Order | None) -> list[Order]:
+    """The customer's other orders still on their way, newest first: "where is my order" may
+    mean one of these rather than the order the reply is about."""
+    newest_first = sorted(orders, key=lambda order: order.created_at, reverse=True)
+    return [order for order in newest_first if _on_its_way(order) and order != about]
+
+
 def _what(o: Order) -> str:
     return f"{o.order_id} ({o.items}, ₹{o.total:,})"
 

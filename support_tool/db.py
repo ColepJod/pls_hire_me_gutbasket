@@ -109,6 +109,15 @@ class RepeatContact:
     open_tickets: int
 
 
+@dataclass(frozen=True)
+class SentReply:
+    reply_id: int
+    ticket_id: str
+    order_id: str | None
+    text: str
+    sent_at: datetime
+
+
 def _stamp(text: str) -> str:
     """Parse and re-format, so every stored date has the same width and sorts correctly."""
     return datetime.fromisoformat(text).isoformat(timespec="seconds")
@@ -208,6 +217,41 @@ def open_tickets(conn: sqlite3.Connection) -> list[Ticket]:
     return [to_ticket(row) for row in rows]
 
 
+def counts(conn: sqlite3.Connection) -> dict[str, int]:
+    """Row counts for the sidebar, so the reviewer knows what the tool is looking at."""
+    queries = {
+        "orders": "SELECT COUNT(*) FROM orders",
+        "customers": "SELECT COUNT(DISTINCT customer_phone) FROM orders",
+        "tickets": "SELECT COUNT(*) FROM tickets",
+        "open tickets": "SELECT COUNT(*) FROM tickets WHERE status = 'open'",
+        "replies sent": "SELECT COUNT(*) FROM replies",
+    }
+    return {label: conn.execute(sql).fetchone()[0] for label, sql in queries.items()}
+
+
+# Replies
+
+def save_reply(conn: sqlite3.Connection, ticket_id: str, order_id: str | None, text: str,
+               sent_at: datetime) -> int:
+    """Save the reply support actually sent (after any edits). The ticket stays open."""
+    if not text.strip():
+        raise ValueError("a reply can't be empty")
+    with conn:  # commits, or rolls back on an error
+        cursor = conn.execute(
+            "INSERT INTO replies (ticket_id, order_id, text, sent_at) VALUES (?, ?, ?, ?)",
+            (ticket_id, order_id, text, sent_at.isoformat(timespec="seconds")))
+    return cursor.lastrowid
+
+
+def sent_replies(conn: sqlite3.Connection) -> dict[str, SentReply]:
+    """The latest reply saved for each ticket, by ticket_id."""
+    latest = {}
+    for row in conn.execute("SELECT * FROM replies ORDER BY reply_id"):
+        latest[row["ticket_id"]] = SentReply(**{**dict(row),
+                                                "sent_at": datetime.fromisoformat(row["sent_at"])})
+    return latest
+
+
 # Flags
 
 def is_stuck(order: Order, as_of: datetime) -> bool:
@@ -215,6 +259,11 @@ def is_stuck(order: Order, as_of: datetime) -> bool:
     The data has no shipped date, so created_at stands in for it. An order ships after it's
     created, so this flags a few extra orders: the safe side for support."""
     return order.status == "shipped" and as_of - order.created_at > STUCK_AFTER
+
+
+def days_since_order(order: Order, as_of: datetime) -> int:
+    """Whole days between the order and as_of: 7 days and 1 minute counts as 7."""
+    return (as_of - order.created_at).days
 
 
 def stuck_shipments(conn: sqlite3.Connection, as_of: datetime) -> list[Order]:
