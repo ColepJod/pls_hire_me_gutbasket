@@ -143,7 +143,7 @@ Everything that went wrong, nearly went wrong, or changed from the plan, in orde
   file a row from another model. It only flags the row, and still files the run. Claude caught this
   by checking the claim against `measure.py` before committing (`7cace16`).
 
-### D3
+### D3 (`ai-logs/05-d3.md`)
 
 - **`streamlit run` stopped at an email prompt on a new machine.** C4 and the README said the page
   starts with one command. On my machine it does, only because `~/.streamlit/credentials.toml`
