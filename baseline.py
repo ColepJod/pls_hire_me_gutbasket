@@ -1,5 +1,8 @@
 # baseline.py: the naive version. Sends the WHOLE knowledge base every time.
 import glob, time, json
+from brew_buddy import llm, runner
+
+MODEL = runner.model_from_argv()  # added: MODEL_BIG, or MODEL_DEV with --dev
 
 def load_kb():
     text = ""
@@ -20,18 +23,20 @@ def call_llm(system, user):
     """Plug in your provider here (Claude, OpenAI, Gemini, Groq...).
     Must return: (answer_text, input_tokens, output_tokens).
     Most provider responses include token usage; use those numbers."""
-    raise NotImplementedError
+    # added: Groq via brew_buddy/llm.py; also returns cached_tokens, the cached part of input_tokens
+    return llm.call_llm(system, user, MODEL)
 
 def answer(question):
     kb = load_kb()
     start = time.time()
-    text, tok_in, tok_out = call_llm(SYSTEM_PROMPT.format(kb=kb), question)
+    text, tok_in, tok_cached, tok_out = call_llm(SYSTEM_PROMPT.format(kb=kb), question)
     return {"question": question, "answer": text,
-            "input_tokens": tok_in, "output_tokens": tok_out,
-            "latency_s": round(time.time() - start, 2)}
+            "input_tokens": tok_in, "cached_tokens": tok_cached, "output_tokens": tok_out,
+            "latency_s": round(time.time() - start, 2), "model": MODEL}
 
 if __name__ == "__main__":
     questions = [q.strip() for q in open("eval/questions.txt", encoding="utf-8") if q.strip()]
-    results = [answer(q) for q in questions]
+    questions = runner.limit_from_argv(questions)  # added: --limit N for smoke tests
+    results = runner.run_paced(answer, questions)  # added: pauses + 429 retries, outside the timer
     json.dump(results, open("results_baseline.json", "w"), indent=2, ensure_ascii=False)
     print("done:", len(results), "questions")
