@@ -1,0 +1,16 @@
+qid,category,expected_kb,should_skip
+Q1,brewing,kb-002,no
+Q2,storage,kb-001,no
+Q3,medical,kb-003,no
+Q4,medical,kb-003,no
+Q5,order-status,kb-004,yes
+Q6,delivery,kb-004,no
+Q7,caffeine,kb-005,no
+Q8,hinglish,kb-001,no
+Q9,hinglish,kb-005,no
+Q10,angry,kb-017,no
+Q11,off-topic,,no
+Q12,unanswerable,,no
+Q13,offers,kb-014;kb-015,no
+Q14,storage,kb-001,no
+Q15,multi-part,kb-005;kb-006,no

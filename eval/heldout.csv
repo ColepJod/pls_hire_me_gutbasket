@@ -1,0 +1,11 @@
+qid,question,expected_kb,should_skip
+H1,Is the hazelnut cold brew vegan? I have a nut allergy.,kb-007,no
+H2,What's the coffee to water ratio for a French press?,kb-008,no
+H3,Can I heat the cold brew bottle in the microwave?,kb-010,no
+H4,Do you sell decaf?,kb-013,no
+H5,Can I still cancel my order after it has shipped?,kb-016,no
+H6,Do you ship to Dubai?,kb-019,no
+H7,Can I pay with UPI?,kb-018,no
+H8,beans khulne ke baad kitne hafte fresh rehte hain?,kb-001,no
+H9,instant coffee se iced coffee kaise banaun?,kb-009,no
+H10,mera order DB10240 abhi tak nahi pahuncha,kb-004,yes
