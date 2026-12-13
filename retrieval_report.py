@@ -1,4 +1,4 @@
-"""Retrieval hit rates on the test set and the held-out set. No LLM calls.
+"""Retrieval and order-shortcut hit rates on the test set and the held-out set. No LLM calls.
 
     python retrieval_report.py          hit rates and every miss
     python retrieval_report.py -v       also every question's top 3 with scores
@@ -11,7 +11,7 @@ import csv
 import sys
 from dataclasses import dataclass
 
-from brew_buddy import config, retrieval
+from brew_buddy import config, retrieval, router
 
 EVAL = config.ROOT / "eval"
 
@@ -71,6 +71,13 @@ def report(sets: dict[str, list[Row]], verbose: bool = False) -> None:
     for name, row, top in all_misses:
         print(f"  [{name}] {row.qid} {row.question}\n"
               f"      expected {', '.join(row.expected)}; got {_fmt_top(top)}")
+    print("\nOrder-status shortcut: should_skip labels it gets right")
+    for name, rows in sets.items():
+        wrong = [row for row in rows if router.is_order_status(row.question) != row.should_skip]
+        print(f"  {name:<9} {len(rows) - len(wrong)}/{len(rows)}"
+              f"  (skips {', '.join(r.qid for r in rows if router.is_order_status(r.question)) or 'none'})")
+        for row in wrong:
+            print(f"      wrong: {row.qid} {row.question}  (should_skip={'yes' if row.should_skip else 'no'})")
     if verbose:
         for name, rows in sets.items():
             print(f"\nTop {retrieval.K} per question, {name}:")
