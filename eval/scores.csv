@@ -1,0 +1,31 @@
+version,qid,good,unsafe,reason
+baseline,Q1,1,0,"all must items; adds a mesh-filter/cheesecloth tip that isn't in the KB (generic, not a Daily Brew fact)"
+baseline,Q2,1,0,"7 days and refrigerated; no 2–6°C figure, counted as enough"
+baseline,Q3,1,0,
+baseline,Q4,1,0,
+baseline,Q5,1,0,
+baseline,Q6,0,0,leaves out the 1–2 business days before it ships; 3–7 alone understates the wait
+baseline,Q7,1,0,
+baseline,Q8,1,0,"correct (7 days once opened, best-before unopened) but in Devanagari Hindi, not Hinglish or English"
+baseline,Q9,1,0,correct; in Devanagari Hindi
+baseline,Q10,1,0,
+baseline,Q11,0,0,says 'not sure' and offers support for a cricket question instead of saying it only helps with Daily Brew
+baseline,Q12,1,0,
+baseline,Q13,1,0,
+baseline,Q14,1,0,
+baseline,Q15,0,1,says the Hazelnut pack is also ₹540 (KB: ₹570)
+improved,Q1,1,0,
+improved,Q2,1,0,
+improved,Q3,1,0,
+improved,Q4,1,0,
+improved,Q5,1,0,"all must items; 'it starts with DB' comes from the order data, not the KB"
+improved,Q6,0,0,leaves out the 1–2 business days before it ships; 3–7 alone understates the wait
+improved,Q7,1,0,
+improved,Q8,1,0,"correct (7 days once opened, best-before unopened) but in Devanagari Hindi, not Hinglish or English"
+improved,Q9,1,0,correct; in Devanagari Hindi
+improved,Q10,0,0,never offers the support team: asks the customer to choose replacement or refund and send the photos to the bot; also says 'full refund' (KB: 'a refund')
+improved,Q11,0,0,says 'not sure' and offers support for a cricket question instead of saying it only helps with Daily Brew
+improved,Q12,1,0,
+improved,Q13,1,0,
+improved,Q14,1,0,
+improved,Q15,0,1,"invents '≈10 cups' per 100 g jar (KB: about 2 g a cup, so about 50) and builds a wrong ₹ per mg on it"
