@@ -132,6 +132,26 @@ wording, which it imports from `baseline.py` so it can't drift.
    with no LLM call: sorry for the wait, the ship and delivery times, and a request for the order
    number (or thanks, if the message already has one).
 
+**Why these two.** The brief offers four ways to cut cost. I picked the two that remove the most
+waste here:
+
+- **Retrieval, because the pasted KB is most of the bill.** Every test question needs at most 2 of
+  the 20 entries (`eval/labels.csv`), but the baseline sends all of them every time. Q11 shows how
+  much that is: mine sends only kb-003 there, and the input drops from 1,196 tokens to 182. So the
+  other 19 entries cost about 1,000 tokens on every baseline call. I used BM25 rather than
+  embeddings: with 20 entries it's free, instant and easy to check, while embeddings would add a
+  model download or API calls for little gain.
+- **The shortcut, because some questions don't need an LLM at all.** "Where is my order?" can only
+  end in a handover to support, so a fixed reply built from kb-004 is as good as the LLM's and
+  costs ₹0.
+- **Not model routing.** On Groq, `gpt-oss-20b` is about half the price of 120b, not ten times
+  cheaper (input $0.17 against $0.33, output $0.36 against $0.71 per 1M tokens, 12 Dec 2026).
+  Routing also needs a rule for which questions are simple, and a wrong call sends a medical or
+  angry question to the smaller model. It's in the [next list](#what-id-do-next-with-another-week).
+- **Not answer caching.** The 15 test questions are all different, so reusing stored answers would
+  save nothing on them. Groq's own prompt caching happens anyway, and the results count it (see
+  [Two honest notes](#two-honest-notes)).
+
 `git diff 091e46c 28d0f35 -- baseline.py` shows every line added to the given starter code.
 
 ### Results
