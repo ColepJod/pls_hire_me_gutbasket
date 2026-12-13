@@ -12,7 +12,8 @@ Rules the data follows:
   (kb-014's shipping fee on small orders isn't modelled)
 - created_at between 1 Sep 2026 and AS_OF; status follows age: under 2 days mostly packed,
   2-7 days mostly shipped, older mostly delivered, with about 4% returned and about 3% stuck
-  in shipped so the flags have something to find
+  in shipped so the flags have something to find. Stuck orders are 8-21 days old: a parcel
+  still in transit months later would be lost, not stuck
 - packed orders have no courier or AWB; every other order has both, and AWBs are unique
 - one real metro pincode per customer
 - each ticket message fits the customer's orders: damage reports only from customers with a
@@ -40,6 +41,7 @@ ORDERS_CSV = DATA_DIR / "orders.csv"
 TICKETS_CSV = DATA_DIR / "tickets.csv"
 
 START = datetime(2026, 9, 1)
+STUCK_MAX_AGE = timedelta(days=21)  # stuck shipments are 8 to 21 days old
 FIRST_NEW_ORDER = 10235  # the sample orders are DB10231..DB10234
 FIRST_NEW_TICKET = 503   # the sample tickets are T501 and T502
 
@@ -171,8 +173,8 @@ def status_for_age(rng: random.Random, age: timedelta) -> str:
         return "shipped" if roll < 0.75 else "delivered"
     if roll < 0.045:
         return "returned"
-    if roll < 0.08:
-        return "shipped"  # stuck: still shipped more than 7 days after the order
+    if age <= STUCK_MAX_AGE and roll < 0.045 + 0.25:
+        return "shipped"  # stuck: about 1 in 4 orders 8-21 days old, about 3% of all orders
     return "delivered"
 
 

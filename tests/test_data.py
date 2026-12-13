@@ -103,6 +103,7 @@ def test_statuses_follow_age_with_a_few_returned_and_stuck():
              if row["status"] == "shipped" and config.AS_OF - when(row) > timedelta(days=7)]
     assert 0.02 <= len(returned) / len(ORDERS) <= 0.06
     assert 0.01 <= len(stuck) / len(ORDERS) <= 0.05
+    assert all(config.AS_OF - when(row) <= gen.STUCK_MAX_AGE for row in stuck)  # stuck, not lost
     new = ORDERS[4:]
     assert all(row["status"] in ("packed", "shipped") for row in new
                if config.AS_OF - when(row) < timedelta(days=2))
