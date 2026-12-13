@@ -1,0 +1,33 @@
+ticket_id,customer_phone,created_at,channel,message,status
+T501,9876500011,2026-11-26T11:00:00,whatsapp,where is my order??,open
+T502,9876500033,2026-11-26T12:30:00,email,"I never got my coffee, refund please",open
+T503,7294539550,2026-10-23T19:30:00,whatsapp,"Hi, where is my order? It's been a few days.",closed
+T504,6640563507,2026-10-24T00:19:00,whatsapp,"Hello, when will my order arrive?",closed
+T505,6413600440,2026-11-12T02:57:00,whatsapp,"Hi, where is my order? It's been a few days.",closed
+T506,9575770529,2026-11-17T08:29:00,email,bhai mera parcel kahan hai? track nahi ho raha,closed
+T507,8712308209,2026-11-23T19:08:00,whatsapp,The parcel went back to you last week. When will I get my refund?,open
+T508,8982748549,2026-11-23T19:51:00,whatsapp,Can you share the tracking details for my order?,open
+T509,9110152642,2026-11-23T20:49:00,whatsapp,order kab aayega?,open
+T510,9128727266,2026-11-23T23:36:00,email,beans ka packet kharab aaya hai,open
+T511,7249310440,2026-11-24T06:11:00,whatsapp,The app says my order was delivered but I never received it.,open
+T512,7436383774,2026-11-24T08:44:00,whatsapp,"bottle leak ho gayi, refund chahiye",open
+T513,7456489494,2026-11-24T10:47:00,whatsapp,"Two of the cold brew bottles arrived leaking, the box is all wet.",open
+T514,8456881239,2026-11-24T16:12:00,whatsapp,I want to return my order and get my money back.,open
+T515,6599226355,2026-11-25T03:21:00,email,Can you share the tracking details for my order?,open
+T516,6236779871,2026-11-25T09:33:00,email,Can I get a refund for my last order?,open
+T517,7950705815,2026-11-25T17:22:00,whatsapp,paise wapas kab aayenge? order return ho gaya tha,open
+T518,6816690353,2026-11-25T17:37:00,whatsapp,"Two of the cold brew bottles arrived leaking, the box is all wet.",open
+T519,9428133274,2026-11-25T18:46:00,whatsapp,Ordered last week and nothing yet. Where is it??,open
+T520,6912224883,2026-11-26T02:58:00,whatsapp,I received the wrong item in my order.,open
+T521,7427849588,2026-11-26T04:48:00,whatsapp,tracking shows delivered but parcel nahi mila,open
+T522,9128727266,2026-11-26T06:11:00,whatsapp,"Following up on my damaged order, please reply.",open
+T523,8436019893,2026-11-26T07:20:00,email,I received the wrong item in my order.,open
+T524,9524606470,2026-11-26T09:40:00,email,paise wapas kab aayenge? order return ho gaya tha,open
+T525,7427849588,2026-11-26T09:49:00,email,"Following up again, where is my order? No reply yet.",open
+T526,7461479973,2026-11-26T12:07:00,whatsapp,"Hi, where is my order? It's been a few days.",open
+T527,9391163514,2026-11-26T13:32:00,email,Any update on my order? Still waiting,open
+T528,9876500011,2026-11-26T15:20:00,whatsapp,hello?? still no update on my order,open
+T529,8244258191,2026-11-26T15:33:00,whatsapp,"mera order abhi tak nahi aaya, kab tak aayega?",open
+T530,8244258191,2026-11-26T15:36:00,email,"Following up again, where is my order? No reply yet.",open
+T531,9296889215,2026-11-26T15:59:00,whatsapp,bhai mera parcel kahan hai? track nahi ho raha,open
+T532,7264814270,2026-11-26T16:54:00,email,"Hello, when will my order arrive?",open
