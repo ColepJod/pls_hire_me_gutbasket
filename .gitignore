@@ -1,0 +1,7 @@
+.venv/
+.env
+__pycache__/
+*.db
+.pytest_cache/
+# scratch output of baseline.py / improved.py; measure.py files measured runs in results/
+/results_*.json

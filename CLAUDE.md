@@ -1,43 +1,63 @@
 # CLAUDE.md: Daily Brew take-home
 
-## The plan
-
-**Full build plan: [docs/PLAN.md](docs/PLAN.md)** (markdown version of
-[docs/Daily_Brew_Build_Plan_v3.pdf](docs/Daily_Brew_Build_Plan_v3.pdf)). Read the matching task there
-before starting any work. Each task (S1, B1–B8, C1–C5, D1–D5) has its steps, a "Done when" line and a
-"Watch for" line.
-
-### Summary
-
+## What this is
 Take-home for a tech intern role. "Daily Brew" is a made-up D2C coffee brand.
+- Part B: make the Brew Buddy support bot cheaper without worse answers, and prove it.
+- Part C: a "Where is my order?" tool for the support team.
 
-- **Part B (mandatory):** make the Brew Buddy support bot cheaper without worse answers, and prove it.
-  The given `baseline.py` pastes the whole 20-entry KB into every prompt. The improved version sends
-  only the BM25 top 3 entries plus kb-003 (health policy), and skips the LLM entirely for order-status
-  questions. Measured honestly: tokens from `response.usage` only, cached tokens priced at the cached
-  rate, 3 runs per version with per-question medians, blind hand scoring of run 1 (good + unsafe), and
-  the retrieval hit rate on a frozen test set (15 questions) and a held-out set (10 questions).
-- **Part C:** a "Where is my order?" tool. About 1,000 generated orders in SQLite with indexes. Search
-  by phone, order ID or AWB returns the customer's whole history, newest first. Flags for stuck
-  shipments and repeat contacts. Suggested replies are picked by order status + keyword intent
-  (damaged → refund → where-is). A Streamlit page shows it all, and EXPLAIN QUERY PLAN proves it
-  scales to 1 lakh rows.
-- **Docs and submission:** README, AI_NOTES.md (3 real AI mistakes + 1 decision against the AI),
-  `ai-logs/`, a secret scan, a fresh-clone test and a video under 5 minutes.
+The full build plan is [docs/PLAN.md](docs/PLAN.md). Read the matching task there (S1, B1–B8, C1–C5,
+D1–D5) before starting any work: each has its steps, a "Done when" line and a "Watch for" line.
+Build order: S1 → B1–B8 (finish and push Part B first) → C1–C5 → D1–D5.
 
-**Stack:** Python 3.10+, Groq `openai/gpt-oss-120b` for every measured run (`gpt-oss-20b` only for
-dev runs), reasoning_effort low, include_reasoning off, temperature 0.5, seed 42, max 600 output
-tokens. Also rank-bm25, SQLite, Streamlit and pytest. `AS_OF = 2026-11-26T18:00:00` stands in for "today".
+## Layout
+kb/                  one YAML file per entry (id, topic, text); kb-001..005 are given, never edit.
+                     Nothing else goes in kb/: baseline.py pastes every file in it into every prompt.
+eval/                questions.txt, expected.md, labels.csv, heldout.csv, scores.csv; frozen, never edit
+brew_buddy/          config.py (.env settings), llm.py (Groq client), runner.py (pacing + retries),
+                     kb.py, retrieval.py, router.py, pricing.py
+baseline.py          given starter code; only call_llm, the pause/retry and cached_tokens per row added
+improved.py          my version; measure.py runs either one and files the results in results/
+compare.py           results table (per-question medians of 3 runs); score.py does blind scoring
+retrieval_report.py  retrieval and shortcut hit rates on both eval sets, no LLM calls
+support_tool/        Part C: data/, generate_data.py, db.py, replies.py, app.py (Streamlit)
+tests/               pytest tests
+ai-logs/             exported Claude Code sessions
+.claude/             settings.json denies you read and edit access to .env
 
-**Build order:** S1 → B1–B8 (finish and push Part B first) → C1–C5 → D1–D5.
+## How to run
+python -m venv .venv; .venv\Scripts\activate (Windows) or source .venv/bin/activate
+pip install -r requirements.txt
+python smoke_test.py                          one MODEL_DEV call, prints the usage object
+python baseline.py --dev --limit 2            dev run on gpt-oss-20b; never filed as a result
+python measure.py b1 i1 b2 i2 b3 i3; python compare.py; python retrieval_report.py
+streamlit run support_tool/app.py; pytest -q
 
-### Rules that matter most
+## Measurement rules (never break these)
+- Token counts come only from response.usage: prompt_tokens, prompt_tokens_details.cached_tokens
+  (0 if missing) and completion_tokens. Never estimate them with a tokenizer.
+- Cached tokens are already inside prompt_tokens. Price them at the cached rate in pricing.py,
+  never charge them twice.
+- Both versions use the same model and settings, read from .env. Measured runs use MODEL_BIG only.
+- Pauses and rate-limit retries stay outside the timed code. The Groq client runs with
+  max_retries=0, because the SDK's own retries would sleep inside the timer.
+- Skipped questions count as 0 tokens and stay in the averages.
+- Report per-question medians of 3 runs. Hand scores (good, unsafe) come from run 1.
+- eval/heldout.csv is for reporting only. Never use it to tune the word map, stopwords, k or router.
 
-- Never read, print, log or commit secrets. `.env` is git-ignored and denied in `.claude/settings.json`.
-- Never change `baseline.py`'s prompt or logic, the 5 given KB entries or the given sample rows.
-- `eval/` is frozen after the "Freeze test set and held-out set" commit. `eval/heldout.csv` is for
-  reporting only, never for tuning.
-- Token counts come only from `response.usage`, never from a tokenizer. Pauses and retries stay outside the timer.
-- Use `AS_OF`, never `datetime.now()`. Sort orders by `created_at`, never by `order_id`.
+## Conventions
+- Python 3.10+. Small functions with type hints. Logic separate from UI.
+- Ask before adding any dependency. No vector databases.
+- Dates: use AS_OF from .env, never datetime.now() in logic; never compare date strings.
+- Sort orders by created_at, never by order_id.
+- Replies: keyword intent (damaged, then refund, else where-is) picks the order; that order's
+  status plus the intent picks the template. Keyword lists live only in replies.py.
+- Windows: the given baseline writes JSON without an encoding, so Python's default (cp1252)
+  crashes on ₹. measure.py runs scripts with PYTHONUTF8=1; do the same for direct runs
+  (python -X utf8 baseline.py ...). Don't "fix" it inside baseline.py.
 
-> S1 step 5: replace this file with the full CLAUDE.md draft from PLAN.md section 8, in your own words.
+## Working style
+- For anything bigger than a small fix, show a short plan and wait for my OK.
+- Don't touch files I didn't mention. Tell me how to run or test each change.
+- Never read, print, log or commit secrets. .env is git-ignored and blocked for you in
+  .claude/settings.json; for setting names, read .env.example.
+- Never search the whole repo for the key. I run the secret scan myself.
