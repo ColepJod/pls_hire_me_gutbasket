@@ -137,8 +137,19 @@ Everything that went wrong, nearly went wrong, or changed from the plan, in orde
   and some hours old show "7" under "more than 7 days". It's correct, but could confuse a viewer.
   It's in the README's "next" list.
 
-### C5 to D2
+### C5 to D2 (`ai-logs/04-c5-d2.md`)
 
 - **The README draft said something false about `measure.py`.** It said `measure.py` "refuses" to
   file a row from another model. It only flags the row, and still files the run. Claude caught this
   by checking the claim against `measure.py` before committing (`7cace16`).
+
+### D3
+
+- **`streamlit run` stopped at an email prompt on a new machine.** C4 and the README said the page
+  starts with one command. On my machine it does, only because `~/.streamlit/credentials.toml`
+  already exists. The fresh-clone test caught it: Streamlit's own credentials check, run in the
+  clone with an empty home folder, printed "Welcome to Streamlit!" and asked for an email before the
+  app could start. Fix: `.streamlit/config.toml` turns the prompt off (`14c70a2`).
+- **A number that didn't match the run.** Claude first wrote the install time into the README as
+  3 min 38 s. The run had logged 221 s, which is 3 min 41 s. Caught while rereading the diff,
+  before the commit (`14c70a2`).
