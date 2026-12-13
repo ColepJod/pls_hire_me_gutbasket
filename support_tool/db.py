@@ -1,0 +1,180 @@
+"""SQLite for the support tool: build daily_brew.db from the CSVs, then look orders up.
+
+connect() builds data/daily_brew.db from data/orders.csv and data/tickets.csv the first time
+(delete the file to rebuild it). Rows come back as Order and Ticket objects with created_at
+already a datetime, so Python code never compares date strings.
+
+created_at is stored as fixed-width ISO 8601 text (2026-11-20T10:12:00, normalised on load),
+which sorts in date order. That's what lets idx_orders_phone_created hand back a customer's
+orders already sorted, newest first, without a separate sort step.
+"""
+import csv
+import re
+import sqlite3
+from dataclasses import dataclass
+from datetime import datetime
+from pathlib import Path
+
+DATA_DIR = Path(__file__).resolve().parent / "data"
+DB_PATH = DATA_DIR / "daily_brew.db"
+ORDERS_CSV = DATA_DIR / "orders.csv"
+TICKETS_CSV = DATA_DIR / "tickets.csv"
+
+SCHEMA = """
+CREATE TABLE orders (
+    order_id       TEXT PRIMARY KEY,
+    customer_phone TEXT NOT NULL,
+    customer_name  TEXT NOT NULL,
+    created_at     TEXT NOT NULL,
+    status         TEXT NOT NULL CHECK (status IN ('packed', 'shipped', 'delivered', 'returned')),
+    courier        TEXT,
+    awb            TEXT,
+    pincode        TEXT NOT NULL,
+    items          TEXT NOT NULL,
+    total          INTEGER NOT NULL
+);
+CREATE INDEX idx_orders_phone_created ON orders (customer_phone, created_at);
+CREATE INDEX idx_orders_awb ON orders (awb);
+
+CREATE TABLE tickets (
+    ticket_id      TEXT PRIMARY KEY,
+    customer_phone TEXT NOT NULL,
+    created_at     TEXT NOT NULL,
+    channel        TEXT NOT NULL,
+    message        TEXT NOT NULL,
+    status         TEXT NOT NULL
+);
+
+CREATE TABLE replies (
+    reply_id  INTEGER PRIMARY KEY,
+    ticket_id TEXT NOT NULL REFERENCES tickets (ticket_id),
+    order_id  TEXT REFERENCES orders (order_id),
+    text      TEXT NOT NULL,
+    sent_at   TEXT NOT NULL
+);
+"""
+
+# The one query behind every search: the index finds the customer and returns their orders
+# already in created_at order (C5 shows the query plan).
+ORDERS_BY_PHONE = "SELECT * FROM orders WHERE customer_phone = ? ORDER BY created_at DESC"
+PHONE_BY = {
+    "order_id": "SELECT customer_phone FROM orders WHERE order_id = ?",
+    "awb": "SELECT customer_phone FROM orders WHERE awb = ?",
+}
+
+
+@dataclass(frozen=True)
+class Order:
+    order_id: str
+    customer_phone: str
+    customer_name: str
+    created_at: datetime
+    status: str
+    courier: str | None
+    awb: str | None
+    pincode: str
+    items: str
+    total: int
+
+
+@dataclass(frozen=True)
+class Ticket:
+    ticket_id: str
+    customer_phone: str
+    created_at: datetime
+    channel: str
+    message: str
+    status: str
+
+
+def _stamp(text: str) -> str:
+    """Parse and re-format, so every stored date has the same width and sorts correctly."""
+    return datetime.fromisoformat(text).isoformat(timespec="seconds")
+
+
+def _read_csv(path: Path) -> list[dict[str, str]]:
+    with path.open(encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def build(db_path: Path = DB_PATH, orders_csv: Path = ORDERS_CSV,
+          tickets_csv: Path = TICKETS_CSV) -> None:
+    """Write a fresh database from the CSVs. It's built under a temporary name and moved into
+    place at the end, so a failed build never leaves a half-filled daily_brew.db behind."""
+    orders = [(r["order_id"], r["customer_phone"], r["customer_name"], _stamp(r["created_at"]),
+               r["status"], r["courier"] or None, r["awb"] or None, r["pincode"], r["items"],
+               int(r["total"])) for r in _read_csv(orders_csv)]
+    tickets = [(r["ticket_id"], r["customer_phone"], _stamp(r["created_at"]), r["channel"],
+                r["message"], r["status"]) for r in _read_csv(tickets_csv)]
+    tmp_path = db_path.with_name(db_path.stem + ".tmp.db")
+    tmp_path.unlink(missing_ok=True)
+    conn = sqlite3.connect(tmp_path)
+    try:
+        conn.executescript(SCHEMA)
+        conn.executemany("INSERT INTO orders VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", orders)
+        conn.executemany("INSERT INTO tickets VALUES (?, ?, ?, ?, ?, ?)", tickets)
+        conn.commit()
+    finally:
+        conn.close()
+    tmp_path.replace(db_path)
+
+
+def connect(db_path: Path = DB_PATH) -> sqlite3.Connection:
+    """Open the database, building it from the CSVs first if the file is missing."""
+    if not db_path.exists():
+        build(db_path)
+    conn = sqlite3.connect(db_path, check_same_thread=False)  # Streamlit reruns on other threads
+    conn.row_factory = sqlite3.Row
+    conn.execute("PRAGMA foreign_keys = ON")
+    return conn
+
+
+def to_order(row: sqlite3.Row) -> Order:
+    return Order(**{**dict(row), "created_at": datetime.fromisoformat(row["created_at"])})
+
+
+def to_ticket(row: sqlite3.Row) -> Ticket:
+    return Ticket(**{**dict(row), "created_at": datetime.fromisoformat(row["created_at"])})
+
+
+def clean_query(raw: str) -> str:
+    """'+91 98765-00011' -> '9876500011', ' db-10231 ' -> 'DB10231', 'dl883201' -> 'DL883201'.
+    Strips spaces and dashes, drops +91 (or 91 on a 12-digit number) and a leading 0."""
+    text = re.sub(r"[\s-]+", "", raw).upper()
+    if text.startswith("+91"):
+        text = text[3:]
+    elif re.fullmatch(r"91\d{10}", text):
+        text = text[2:]
+    elif re.fullmatch(r"0\d{10}", text):
+        text = text[1:]
+    return text
+
+
+def query_kind(cleaned: str) -> str:
+    """DB plus digits is an order ID, 10 digits a phone number, anything else an AWB."""
+    if re.fullmatch(r"DB\d+", cleaned):
+        return "order_id"
+    if re.fullmatch(r"\d{10}", cleaned):
+        return "phone"
+    return "awb"
+
+
+def orders_for_phone(conn: sqlite3.Connection, phone: str) -> list[Order]:
+    """All of a customer's orders, newest first by created_at (never by order_id)."""
+    return [to_order(row) for row in conn.execute(ORDERS_BY_PHONE, (phone,))]
+
+
+def search(conn: sqlite3.Connection, query: str) -> list[Order]:
+    """Phone, order ID or AWB -> ALL of that customer's orders, newest first; [] if no match."""
+    cleaned = clean_query(query)
+    if not cleaned:
+        return []
+    kind = query_kind(cleaned)
+    if kind == "phone":
+        phone = cleaned
+    else:
+        row = conn.execute(PHONE_BY[kind], (cleaned,)).fetchone()
+        if row is None:
+            return []
+        phone = row["customer_phone"]
+    return orders_for_phone(conn, phone)
