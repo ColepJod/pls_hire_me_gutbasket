@@ -12,7 +12,7 @@ import csv
 import re
 import sqlite3
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 DATA_DIR = Path(__file__).resolve().parent / "data"
@@ -62,6 +62,21 @@ PHONE_BY = {
     "awb": "SELECT customer_phone FROM orders WHERE awb = ?",
 }
 
+# Customers with more than 1 open ticket, with the name from their latest order.
+REPEAT_CONTACTS = """
+SELECT t.customer_phone,
+       (SELECT o.customer_name FROM orders o WHERE o.customer_phone = t.customer_phone
+        ORDER BY o.created_at DESC LIMIT 1) AS customer_name,
+       COUNT(*) AS open_tickets
+FROM tickets t
+WHERE t.status = 'open'
+GROUP BY t.customer_phone
+HAVING COUNT(*) > 1
+ORDER BY open_tickets DESC, t.customer_phone
+"""
+
+STUCK_AFTER = timedelta(days=7)
+
 
 @dataclass(frozen=True)
 class Order:
@@ -85,6 +100,13 @@ class Ticket:
     channel: str
     message: str
     status: str
+
+
+@dataclass(frozen=True)
+class RepeatContact:
+    customer_phone: str
+    customer_name: str | None  # None if the phone has no orders
+    open_tickets: int
 
 
 def _stamp(text: str) -> str:
@@ -178,3 +200,30 @@ def search(conn: sqlite3.Connection, query: str) -> list[Order]:
             return []
         phone = row["customer_phone"]
     return orders_for_phone(conn, phone)
+
+
+def open_tickets(conn: sqlite3.Connection) -> list[Ticket]:
+    """Every open ticket, oldest first, so the longest wait gets answered first."""
+    rows = conn.execute("SELECT * FROM tickets WHERE status = 'open' ORDER BY created_at")
+    return [to_ticket(row) for row in rows]
+
+
+# Flags
+
+def is_stuck(order: Order, as_of: datetime) -> bool:
+    """Shipped, and created more than 7 days before as_of; exactly 7 days is not stuck.
+    The data has no shipped date, so created_at stands in for it. An order ships after it's
+    created, so this flags a few extra orders: the safe side for support."""
+    return order.status == "shipped" and as_of - order.created_at > STUCK_AFTER
+
+
+def stuck_shipments(conn: sqlite3.Connection, as_of: datetime) -> list[Order]:
+    """Every stuck order, oldest first. The 7-day test runs in Python on datetimes, not in SQL,
+    so no date strings are compared and the 7-day edge is exact."""
+    rows = conn.execute("SELECT * FROM orders WHERE status = 'shipped' ORDER BY created_at")
+    return [order for order in map(to_order, rows) if is_stuck(order, as_of)]
+
+
+def repeat_contacts(conn: sqlite3.Connection) -> list[RepeatContact]:
+    """Customers with more than 1 open ticket, most tickets first."""
+    return [RepeatContact(**dict(row)) for row in conn.execute(REPEAT_CONTACTS)]

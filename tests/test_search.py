@@ -7,12 +7,9 @@ from support_tool import db
 ASHA_HISTORY = ["DB10233", "DB10231"]  # 25 Nov packed, then 20 Nov shipped
 
 
-@pytest.fixture(scope="module")
-def conn(tmp_path_factory):
-    path = tmp_path_factory.mktemp("db") / "daily_brew.db"
-    connection = db.connect(path)  # missing, so it's built from the CSVs
-    yield connection
-    connection.close()
+@pytest.fixture
+def conn(support_db):
+    return support_db
 
 
 def ids(orders: list[db.Order]) -> list[str]:
