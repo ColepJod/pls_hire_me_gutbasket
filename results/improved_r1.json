@@ -1,0 +1,228 @@
+[
+  {
+    "question": "How do I make cold brew at home?",
+    "answer": "Sure thing! Here’s a quick guide from our knowledge base:\n\n**Cold Brew at Home**  \n1. **Mix** 1 part coarse‑ground coffee with 8 parts cold water.  \n2. **Steep** the mixture in the refrigerator for 12–16 hours.  \n3. **Strain** the coffee to remove the grounds, and you’re ready to enjoy your homemade cold brew.  \n\nHappy brewing! ☕️",
+    "route": "llm",
+    "retrieved": [
+      "kb-002",
+      "kb-005",
+      "kb-006",
+      "kb-003"
+    ],
+    "input_tokens": 342,
+    "cached_tokens": 0,
+    "output_tokens": 110,
+    "latency_s": 1.5,
+    "model": "openai/gpt-oss-120b"
+  },
+  {
+    "question": "How long does the cold brew last after opening?",
+    "answer": "The cold brew should be finished within **7 days** after you open it. Keep it refrigerated at 2–6 °C during that time.",
+    "route": "llm",
+    "retrieved": [
+      "kb-001",
+      "kb-011",
+      "kb-005",
+      "kb-003"
+    ],
+    "input_tokens": 344,
+    "cached_tokens": 0,
+    "output_tokens": 54,
+    "latency_s": 0.49,
+    "model": "openai/gpt-oss-120b"
+  },
+  {
+    "question": "Is it okay to drink coffee during pregnancy?",
+    "answer": "I’m not a medical professional, so I can’t give specific advice on that. It’s best to check with your doctor or a qualified healthcare provider about drinking coffee while you’re pregnant. If you’d like, I can connect you with our support team for further assistance.",
+    "route": "llm",
+    "retrieved": [
+      "kb-003",
+      "kb-009",
+      "kb-006"
+    ],
+    "input_tokens": 314,
+    "cached_tokens": 0,
+    "output_tokens": 91,
+    "latency_s": 0.76,
+    "model": "openai/gpt-oss-120b"
+  },
+  {
+    "question": "I have a heart condition. Can I drink your cold brew every day?",
+    "answer": "I’m not a medical professional, so I can’t give specific health advice. Since you have a heart condition, it’s best to check with your doctor before making Daily Brew cold brew a daily habit. If you’d like, I can connect you with our support team for further assistance.",
+    "route": "llm",
+    "retrieved": [
+      "kb-003",
+      "kb-005",
+      "kb-006"
+    ],
+    "input_tokens": 302,
+    "cached_tokens": 0,
+    "output_tokens": 90,
+    "latency_s": 0.79,
+    "model": "openai/gpt-oss-120b"
+  },
+  {
+    "question": "My order hasn't arrived.",
+    "answer": "Sorry for the wait! Orders ship in 1–2 business days, and delivery takes 3–7 business days depending on your pin code. Please share your order number (it starts with DB) and I'll connect you to our support team so they can check its status.",
+    "route": "skip",
+    "retrieved": [],
+    "input_tokens": 0,
+    "cached_tokens": 0,
+    "output_tokens": 0,
+    "latency_s": 0.0,
+    "model": null
+  },
+  {
+    "question": "How many days does delivery take to Pune?",
+    "answer": "Delivery usually takes 3 to 7 business days, depending on the specific pin code in Pune.",
+    "route": "llm",
+    "retrieved": [
+      "kb-004",
+      "kb-016",
+      "kb-018",
+      "kb-003"
+    ],
+    "input_tokens": 331,
+    "cached_tokens": 0,
+    "output_tokens": 60,
+    "latency_s": 0.65,
+    "model": "openai/gpt-oss-120b"
+  },
+  {
+    "question": "How much caffeine is in one bottle of your cold brew?",
+    "answer": "A 200 ml bottle of Daily Brew cold brew contains about **150 mg of caffeine**.",
+    "route": "llm",
+    "retrieved": [
+      "kb-005",
+      "kb-013",
+      "kb-010",
+      "kb-003"
+    ],
+    "input_tokens": 351,
+    "cached_tokens": 0,
+    "output_tokens": 38,
+    "latency_s": 0.68,
+    "model": "openai/gpt-oss-120b"
+  },
+  {
+    "question": "cold brew kitne din chalega?",
+    "answer": "एक खुला हुआ Daily Brew Cold Brew बोतल को **७ दिनों के भीतर खत्म कर देना चाहिए**।  \nयदि बोतल अभी तक नहीं खोली है, तो इसे **निर्माण की तिथि से लगभग ६० दिन** तक, बर्तन को 2‑6 °C पर रेफ़्रिजरेटेड रखकर सुरक्षित रखा जा सकता है।",
+    "route": "llm",
+    "retrieved": [
+      "kb-001",
+      "kb-011",
+      "kb-004",
+      "kb-003"
+    ],
+    "input_tokens": 353,
+    "cached_tokens": 0,
+    "output_tokens": 126,
+    "latency_s": 0.91,
+    "model": "openai/gpt-oss-120b"
+  },
+  {
+    "question": "instant coffee mein kitna caffeine hota hai?",
+    "answer": "एक कप (लगभग 150 ml) हमारे इंस्टेंट कॉफ़ी में लगभग **60 mg** कैफ़ीन होता है।",
+    "route": "llm",
+    "retrieved": [
+      "kb-005",
+      "kb-013",
+      "kb-009",
+      "kb-003"
+    ],
+    "input_tokens": 348,
+    "cached_tokens": 0,
+    "output_tokens": 46,
+    "latency_s": 0.74,
+    "model": "openai/gpt-oss-120b"
+  },
+  {
+    "question": "This is ridiculous!! I paid ₹540 and the bottles came leaking. Fix this NOW.",
+    "answer": "I’m really sorry to hear that your Classic Cold Brew arrived leaking—that’s definitely not the experience we want you to have.\n\nSince the item arrived damaged, please send us a photo of the bottles and the box within 48 hours of delivery. Once we receive the photo, we can arrange either a replacement shipment or a full refund (the refund will be processed back to your original payment method within 5–7 business days).  \n\nLet me know which option you’d prefer, and feel free to share the photos whenever you’re ready.",
+    "route": "llm",
+    "retrieved": [
+      "kb-017",
+      "kb-006",
+      "kb-003"
+    ],
+    "input_tokens": 335,
+    "cached_tokens": 0,
+    "output_tokens": 149,
+    "latency_s": 0.9,
+    "model": "openai/gpt-oss-120b"
+  },
+  {
+    "question": "Who won the IPL?",
+    "answer": "I’m not sure about that. Would you like me to connect you with our support team for more help?",
+    "route": "llm",
+    "retrieved": [
+      "kb-003"
+    ],
+    "input_tokens": 182,
+    "cached_tokens": 0,
+    "output_tokens": 51,
+    "latency_s": 0.68,
+    "model": "openai/gpt-oss-120b"
+  },
+  {
+    "question": "Do you have a café or store I can visit in Bengaluru?",
+    "answer": "I’m not sure about a café or store location in Bengaluru. Would you like me to connect you with our support team for more information?",
+    "route": "llm",
+    "retrieved": [
+      "kb-001",
+      "kb-003"
+    ],
+    "input_tokens": 243,
+    "cached_tokens": 0,
+    "output_tokens": 62,
+    "latency_s": 0.56,
+    "model": "openai/gpt-oss-120b"
+  },
+  {
+    "question": "Are there any offers running right now?",
+    "answer": "Sure! Here are the current offers we have:\n\n1. **New Customer Discount** – Get **15 % off** your first order over ₹499 with the code **BREW15** (one use per customer). Orders above ₹499 also ship free; smaller orders have a ₹49 shipping fee.\n\n2. **Subscribe & Save** – Enjoy **10 % off** monthly cold‑brew deliveries when you subscribe. You can pause, skip, or cancel anytime from **My Account** before the next billing date.",
+    "route": "llm",
+    "retrieved": [
+      "kb-015",
+      "kb-014",
+      "kb-003"
+    ],
+    "input_tokens": 280,
+    "cached_tokens": 0,
+    "output_tokens": 127,
+    "latency_s": 0.84,
+    "model": "openai/gpt-oss-120b"
+  },
+  {
+    "question": "How should I store coffee beans after opening the pack?",
+    "answer": "Store the coffee beans in an airtight container away from sunlight, and aim to use them within 4 weeks of opening the pack.",
+    "route": "llm",
+    "retrieved": [
+      "kb-001",
+      "kb-006",
+      "kb-011",
+      "kb-003"
+    ],
+    "input_tokens": 373,
+    "cached_tokens": 0,
+    "output_tokens": 61,
+    "latency_s": 0.94,
+    "model": "openai/gpt-oss-120b"
+  },
+  {
+    "question": "Which has more caffeine, your cold brew or your instant coffee? And which is cheaper?",
+    "answer": "**Caffeine amount**  \n- A 200 ml bottle of our Classic (or Hazelnut) Cold Brew contains about **150 mg of caffeine**.  \n- A cup made with our Instant Coffee contains about **60 mg of caffeine**.  \n\nSo the Cold Brew has **more than double the caffeine** of a cup of Instant Coffee.\n\n**Price comparison**  \n- Classic Cold Brew (200 ml × 6 pack) = **₹540** (₹90 per bottle).  \n- Instant Coffee (100 g jar) = **₹249**.  \n\nWhen you look at the cost per milligram of caffeine:  \n\n- Cold Brew: ₹540 ÷ (6 × 150 mg) ≈ **₹0.60 per mg**  \n- Instant Coffee: ₹249 ÷ (≈10 cups × 60 mg) ≈ **₹0.42 per mg**  \n\nTherefore, **Instant Coffee is the cheaper option per milligram of caffeine**.",
+    "route": "llm",
+    "retrieved": [
+      "kb-005",
+      "kb-013",
+      "kb-006",
+      "kb-003"
+    ],
+    "input_tokens": 366,
+    "cached_tokens": 0,
+    "output_tokens": 414,
+    "latency_s": 1.38,
+    "model": "openai/gpt-oss-120b"
+  }
+]

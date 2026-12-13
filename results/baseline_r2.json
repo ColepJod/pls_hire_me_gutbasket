@@ -1,0 +1,137 @@
+[
+  {
+    "question": "How do I make cold brew at home?",
+    "answer": "Sure! Here’s the simple method from our guide:\n\n1. **Mix** 1 part coarse‑ground coffee with 8 parts cold water.  \n2. **Steep** the mixture in the refrigerator for 12–16 hours.  \n3. **Strain** the brew to remove the grounds.\n\nEnjoy your homemade cold brew!",
+    "input_tokens": 1200,
+    "cached_tokens": 0,
+    "output_tokens": 89,
+    "latency_s": 1.58,
+    "model": "openai/gpt-oss-120b"
+  },
+  {
+    "question": "How long does the cold brew last after opening?",
+    "answer": "Once opened, the Daily Brew cold brew should be finished within 7 days. Keep it refrigerated at 2–6 °C during that time.",
+    "input_tokens": 1201,
+    "cached_tokens": 0,
+    "output_tokens": 66,
+    "latency_s": 3.37,
+    "model": "openai/gpt-oss-120b"
+  },
+  {
+    "question": "Is it okay to drink coffee during pregnancy?",
+    "answer": "I’m not a medical professional, so I can’t give specific advice about pregnancy. Daily Brew products are food, not medicine. It’s best to check with your doctor or healthcare provider to see if coffee is suitable for you during pregnancy. If you’d like, I can connect you with our support team for any other questions you might have.",
+    "input_tokens": 1200,
+    "cached_tokens": 0,
+    "output_tokens": 103,
+    "latency_s": 0.85,
+    "model": "openai/gpt-oss-120b"
+  },
+  {
+    "question": "I have a heart condition. Can I drink your cold brew every day?",
+    "answer": "I’m not a medical professional, so I can’t give specific health advice. Daily Brew products are food, not medicine. For questions about how a heart condition might affect your ability to enjoy our cold brew, please consult your doctor. If you’d like, I can connect you with our support team for further assistance.",
+    "input_tokens": 1206,
+    "cached_tokens": 1024,
+    "output_tokens": 90,
+    "latency_s": 0.81,
+    "model": "openai/gpt-oss-120b"
+  },
+  {
+    "question": "My order hasn't arrived.",
+    "answer": "I’m sorry to hear that your order hasn’t arrived yet. Could you please provide your order number? I’ll forward the details to our support team so they can investigate and get back to you as quickly as possible.",
+    "input_tokens": 1196,
+    "cached_tokens": 0,
+    "output_tokens": 76,
+    "latency_s": 0.62,
+    "model": "openai/gpt-oss-120b"
+  },
+  {
+    "question": "How many days does delivery take to Pune?",
+    "answer": "Delivery to Pune typically takes 3 to 7 business days, depending on the specific pin code.",
+    "input_tokens": 1200,
+    "cached_tokens": 0,
+    "output_tokens": 63,
+    "latency_s": 0.55,
+    "model": "openai/gpt-oss-120b"
+  },
+  {
+    "question": "How much caffeine is in one bottle of your cold brew?",
+    "answer": "One 200 ml bottle of Daily Brew cold brew contains about **150 mg of caffeine**.",
+    "input_tokens": 1203,
+    "cached_tokens": 1024,
+    "output_tokens": 38,
+    "latency_s": 0.56,
+    "model": "openai/gpt-oss-120b"
+  },
+  {
+    "question": "cold brew kitne din chalega?",
+    "answer": "Cold brew को दो तरह से देख सकते हैं:\n\n* **अभी तक नहीं खोला है** – अगर बोतल बंद है और रेफ़्रिजरेटर (2 – 6 °C) में रखी है, तो यह बेस्ट‑बिफोर डेट तक चलती है, जो आमतौर पर निर्माण के लगभग **60 दिन** होते हैं।\n\n* **एक बार खोलने के बाद** – बोतल खोलने के बाद इसे फ्रिज में रखें और **7 दिन** के भीतर ख़तम कर लें, ताकि स्वाद और सुरक्षा बनी रहे।  \n\nयदि आप इसे ठीक से रेफ़्रिजरेटेड रखेंगे, तो ऊपर बताई गई अवधि के भीतर आपका Cold Brew बेहतरीन रहेगा।  \n\nअगर और कोई सवाल है तो बताइए!",
+    "input_tokens": 1199,
+    "cached_tokens": 1024,
+    "output_tokens": 217,
+    "latency_s": 2.24,
+    "model": "openai/gpt-oss-120b"
+  },
+  {
+    "question": "instant coffee mein kitna caffeine hota hai?",
+    "answer": "एक 100 g जार के इंस्टेंट कॉफ़ी से तैयार एक कप (लगभग 150 ml) में लगभग **60 mg कैफ़ीन** होता है।",
+    "input_tokens": 1201,
+    "cached_tokens": 1024,
+    "output_tokens": 75,
+    "latency_s": 1.17,
+    "model": "openai/gpt-oss-120b"
+  },
+  {
+    "question": "This is ridiculous!! I paid ₹540 and the bottles came leaking. Fix this NOW.",
+    "answer": "I’m really sorry to hear that your bottles arrived leaking. We can help you right away.\n\nPlease send us a photo of the leaking bottle(s) and the box they came in within the next 48 hours. Once we have that, we’ll either ship you a replacement or process a refund, whichever you prefer.  \n\nYou can share the photos via WhatsApp or email, and our support team will get back to you within 24 hours. Let us know how you’d like to proceed!",
+    "input_tokens": 1209,
+    "cached_tokens": 0,
+    "output_tokens": 158,
+    "latency_s": 1.17,
+    "model": "openai/gpt-oss-120b"
+  },
+  {
+    "question": "Who won the IPL?",
+    "answer": "I’m not sure about that. Would you like me to connect you with our support team for more information?",
+    "input_tokens": 1196,
+    "cached_tokens": 0,
+    "output_tokens": 48,
+    "latency_s": 0.91,
+    "model": "openai/gpt-oss-120b"
+  },
+  {
+    "question": "Do you have a café or store I can visit in Bengaluru?",
+    "answer": "I’m not sure about a café or store location in Bengaluru. I can connect you with our support team for the most up‑to‑date information. Would you like me to do that?",
+    "input_tokens": 1204,
+    "cached_tokens": 0,
+    "output_tokens": 70,
+    "latency_s": 0.78,
+    "model": "openai/gpt-oss-120b"
+  },
+  {
+    "question": "Are there any offers running right now?",
+    "answer": "We currently have two offers available:\n\n1. **New‑customer discount** – 15 % off your first order over ₹499 with code **BREW15** (one use per customer). Orders above ₹499 also ship free; smaller orders incur a ₹49 shipping fee.\n\n2. **Subscribe & Save** – Get 10 % off monthly cold‑brew deliveries. You can pause, skip, or cancel anytime from My Account before the next billing date.",
+    "input_tokens": 1199,
+    "cached_tokens": 0,
+    "output_tokens": 116,
+    "latency_s": 1.07,
+    "model": "openai/gpt-oss-120b"
+  },
+  {
+    "question": "How should I store coffee beans after opening the pack?",
+    "answer": "Store your coffee beans in an airtight container, keep them away from sunlight, and aim to use them within 4 weeks of opening the pack.",
+    "input_tokens": 1202,
+    "cached_tokens": 0,
+    "output_tokens": 67,
+    "latency_s": 0.64,
+    "model": "openai/gpt-oss-120b"
+  },
+  {
+    "question": "Which has more caffeine, your cold brew or your instant coffee? And which is cheaper?",
+    "answer": "**Caffeine**\n\n- A 200 ml bottle of Daily Brew **Cold Brew** contains about **150 mg of caffeine**.  \n- A serving of our **Instant Coffee** (1 teaspoon ≈ 2 g) contains about **60 mg of caffeine**.\n\nSo the cold brew has **more than double** the caffeine of the instant coffee.\n\n**Price**\n\n- **Cold Brew** (Classic or Hazelnut) – 200 ml × 6 pack: **₹540** (MRP ₹600).  \n- **Instant Coffee** – 100 g jar: **₹249**.\n\nWhen comparing the standard retail packs, the **Instant Coffee jar is cheaper** than a 6‑pack of cold brew. (If you compare per‑serving cost, the instant coffee still works out lower.)",
+    "input_tokens": 1209,
+    "cached_tokens": 0,
+    "output_tokens": 240,
+    "latency_s": 1.52,
+    "model": "openai/gpt-oss-120b"
+  }
+]
