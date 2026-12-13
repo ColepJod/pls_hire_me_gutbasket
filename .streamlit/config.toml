@@ -3,3 +3,7 @@
 # Without this, Streamlit's first run on a new machine stops at an email prompt before the app
 # starts (found in the D3 fresh-clone test). The prompt is skipped; nothing else changes.
 showEmailPrompt = false
+
+[browser]
+# An internal tool over customer orders: send Streamlit no usage statistics.
+gatherUsageStats = false
