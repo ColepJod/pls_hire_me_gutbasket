@@ -1,0 +1,5 @@
+# Read by `streamlit run` from the repo root.
+[server]
+# Without this, Streamlit's first run on a new machine stops at an email prompt before the app
+# starts (found in the D3 fresh-clone test). The prompt is skipped; nothing else changes.
+showEmailPrompt = false

@@ -34,6 +34,13 @@ Activate it. Windows (PowerShell):
 .venv\Scripts\Activate.ps1
 ```
 
+If PowerShell says running scripts is disabled, allow them for this window only, then activate
+again:
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+```
+
 Mac or Linux:
 
 ```bash
@@ -43,6 +50,9 @@ source .venv/bin/activate
 ```powershell
 pip install -r requirements.txt
 ```
+
+This is the slow step: clone, venv and install took 3 min 41 s together in my fresh-clone test.
+Every command below takes seconds.
 
 Copy the settings file: `Copy-Item .env.example .env` on Windows, `cp .env.example .env` on Mac or
 Linux. Then open `.env` in your editor and paste your Groq API key over `your-key-here`. Only the
