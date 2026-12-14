@@ -4,7 +4,7 @@
 with the same number of unsafe answers (1/15) and one fewer good one (11/15 against 12/15).
 **Part C** is a "Where is my order?" tool for the support team: SQLite and Streamlit over 1,000 orders.
 
-**Video (under 5 minutes):** _link added after recording (D4)_
+**Video (under 5 minutes):https://www.loom.com/share/c8919047ee6742189378878df6fd5b62
 
 - [Run it in under 5 minutes](#run-it-in-under-5-minutes)
 - [Part B · A cheaper Brew Buddy](#part-b--a-cheaper-brew-buddy)
